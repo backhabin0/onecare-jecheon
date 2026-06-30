@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# 네이버 크롤러
+User-agent: Yeti
+Allow: /
+
+# 카카오 크롤러
+User-agent: Kakaotalk-Scrap
+Allow: /
+
+Sitemap: https://YOUR-DOMAIN.pages.dev/sitemap.xml

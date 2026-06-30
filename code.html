@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glass-effect {
+            background: rgba(240, 252, 248, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Subtle Pulse for Header Button */
+        @keyframes soft-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-soft-pulse {
+            animation: soft-pulse 2.5s ease-in-out infinite;
+        }
+
+        /* Radar/Ripple Effect for FAB */
+        @keyframes radar-ripple {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .radar-effect::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: currentColor;
+            animation: radar-ripple 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            z-index: -1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#7c5800",
+                        "surface-container-low": "#ebf6f2",
+                        "on-background": "#131d1b",
+                        "on-tertiary-fixed-variant": "#00513e",
+                        "surface-dim": "#d1dcd9",
+                        "primary": "#003528",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#feb700",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#ffdea8",
+                        "on-secondary-fixed": "#271900",
+                        "outline": "#707974",
+                        "inverse-on-surface": "#e8f3ef",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#dae5e1",
+                        "surface-container-highest": "#dae5e1",
+                        "primary-fixed": "#b2efd8",
+                        "surface-bright": "#f0fcf8",
+                        "on-secondary-container": "#6b4b00",
+                        "on-surface": "#131d1b",
+                        "tertiary-fixed-dim": "#55ddb4",
+                        "primary-container": "#0a4d3c",
+                        "surface-container": "#e5f0ec",
+                        "tertiary-container": "#004e3b",
+                        "outline-variant": "#bfc9c3",
+                        "surface-container-high": "#dfebe7",
+                        "surface": "#f0fcf8",
+                        "inverse-primary": "#96d3bc",
+                        "on-tertiary-fixed": "#002117",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#75f9cf",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#96d3bc",
+                        "on-secondary-fixed-variant": "#5e4200",
+                        "background": "#f0fcf8",
+                        "inverse-surface": "#283230",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#003528",
+                        "on-surface-variant": "#404945",
+                        "on-primary-container": "#81bda7",
+                        "on-primary-fixed": "#002117",
+                        "surface-tint": "#2d6956",
+                        "secondary-fixed-dim": "#ffba20",
+                        "on-primary-fixed-variant": "#10503f",
+                        "on-tertiary-container": "#39c79f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "sm": "12px",
+                        "container-max": "1280px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "section-gap": "64px",
+                        "container-padding": "24px",
+                        "element-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar (Predicted Component) -->
+<header class="bg-surface-bright sticky top-0 w-full z-50 shadow-sm border-b border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">plumbing</span>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">원케어배관</h1>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md" href="#">홈</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">서비스</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">견적문의</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">마이페이지</a>
+</nav>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-lg font-label-md hover:opacity-90 transition-all duration-200 active:scale-[0.98] animate-soft-pulse">
+            전화상담
+        </button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto overflow-x-hidden">
+<!-- Hero Section -->
+<section class="relative min-h-[700px] flex items-center px-container-padding py-20 overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic, high-quality wide shot of a professional plumber wearing a sleek navy blue and electric blue technician uniform, holding advanced pipe inspection equipment. The background is a modern, brightly lit residential kitchen with pristine white tiling and stainless steel fixtures. The lighting is crisp and professional, emphasizing a clean and high-tech atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-UGjRlahjmsO1cHiuxrI3tLum38OJrHtZUsvA_P0VO5l0bsy3GoNXGe0Y7Cuq8dEPI6Q4IrQV72xml8BV5ryNeuPdpOjoWefs9Bsct-s7eNcN6pjQDCmAMfi5uYOiC_kLY_EkOFdZ1lpZ-l61RsoieGsxJfxInBx0GqpcchOwd8u1bezOpYMveLFv15WdkKn2coQ98nVXNUmyVMpSpm1RbjEjg5e9173kU1c2wRz5PRTZn0Z5z4v4BY-Ak9J33rsELQh2x_Pgblg')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="space-y-8 animate-fade-in">
+<div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-sm fill-icon">verified</span>
+<span class="font-label-md text-label-md">프리미엄 배관 전문 케어</span>
+</div>
+<h2 class="text-display-lg text-on-surface max-w-xl">
+                    제천하수구 막힘,<br/>
+<span class="text-primary-container">과학적 원인 진단</span>으로<br/>
+                    재발 없는 완벽 해결
+                </h2>
+<p class="text-body-lg text-on-surface-variant max-w-lg">
+                    최첨단 내시경 장비와 고압 세척 기술을 사용하여 하수구 막힘의 근본 원인을 제거합니다. 단순 통수를 넘어선 전문적인 해결책을 제시합니다.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-xl font-headline-sm flex items-center gap-2 hover:shadow-lg transition-shadow">
+<span class="material-symbols-outlined">call</span>
+                        지금 상담하기
+                    </button>
+<button class="bg-surface-container-lowest text-primary border border-primary px-8 py-4 rounded-xl font-headline-sm hover:bg-surface-container-low transition-colors">
+                        견적 받아보기
+                    </button>
+</div>
+</div>
+<!-- Contact Card -->
+<div class="hidden md:block">
+<div class="glass-effect p-10 rounded-[2rem] border border-outline-variant shadow-2xl space-y-8 max-w-md ml-auto">
+<h3 class="text-headline-sm text-primary">긴급 출동 서비스</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-outline-variant">
+<div class="bg-primary/10 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">1시간 내 현장 도착</p>
+<p class="text-body-md text-on-surface-variant">제천 전 지역 신속 출동</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-outline-variant">
+<div class="bg-error-container/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-error">emergency</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-error">24시간 긴급 출동</p>
+<p class="text-body-md text-on-surface-variant">야간, 주말, 공휴일 항시 대기</p>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<p class="text-center font-bold text-headline-sm text-on-surface mb-2">무료 출장 &amp; 상담 지원</p>
+<p class="text-center text-on-surface-variant">원인을 찾지 못하면 0원!</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-section-gap px-container-padding bg-surface-container-low">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-display-lg-mobile md:text-display-lg text-on-surface">제천 맞춤형 전문 서비스</h2>
+<p class="text-body-lg text-on-surface-variant">막힘 유형별 최적화된 최신 장비와 공법을 적용합니다.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Service Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-[1rem] border border-outline-variant hover:border-primary hover:-translate-y-2 transition-all group">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:text-white">countertops</span>
+</div>
+<h3 class="text-headline-sm mb-3">싱크대 막힘</h3>
+<p class="text-on-surface-variant text-body-md leading-relaxed">기름 슬러지로 꽉 막힌 싱크대 배관을 스케일링 작업을 통해 새것처럼 복구합니다.</p>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-[1rem] border border-outline-variant hover:border-primary hover:-translate-y-2 transition-all group">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:text-white">water_drop</span>
+</div>
+<h3 class="text-headline-sm mb-3">하수구 배관 소통</h3>
+<p class="text-on-surface-variant text-body-md leading-relaxed">이물질로 인한 하수구 역류 현상을 정밀 진단하여 완벽하게 통수 서비스를 제공합니다.</p>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-[1rem] border border-outline-variant hover:border-primary hover:-translate-y-2 transition-all group">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:text-white">wc</span>
+</div>
+<h3 class="text-headline-sm mb-3">변기 막힘 탈출</h3>
+<p class="text-on-surface-variant text-body-md leading-relaxed">강력한 관통기 및 석션 장비를 동원하여 뜯지 않고 해결하는 것을 원칙으로 합니다.</p>
+</div>
+<!-- Service Card 4 -->
+<div class="bg-surface-container-lowest p-8 rounded-[1rem] border border-outline-variant hover:border-primary hover:-translate-y-2 transition-all group">
+<div class="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl group-hover:text-white">pest_control</span>
+</div>
+<h3 class="text-headline-sm mb-3">전문 고압 세척</h3>
+<p class="text-on-surface-variant text-body-md leading-relaxed">강력한 수압으로 배관 내부의 모든 고형물을 파쇄하여 제거하는 가장 완벽한 방법입니다.</p>
+</div>
+</div>
+</section>
+<!-- Process Section -->
+<section class="py-section-gap px-container-padding bg-surface-container-lowest">
+<div class="max-w-6xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="space-y-4">
+<h2 class="text-display-lg-mobile md:text-display-lg text-on-surface">어떻게 해결하나요?</h2>
+<p class="text-body-lg text-on-surface-variant">원케어만의 2단계 원인 파괴 프로세스</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Process Step 1 -->
+<div class="relative group">
+<div class="overflow-hidden rounded-2xl mb-8 aspect-video">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A high-tech digital monitor displaying a crystal-clear inner view of a residential sewer pipe using an endoscopic camera." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWIomFrpBLQq18RySw6KeRSwZUpuZshoMDZPB-w-n2Ymj4aj1KF_AUmgP1z48OFPJXLkKF9EF-xCcTD0maszcgKYbXYRQxE7-uTxClS0X4Ew1VfIG0WBgBF8TN64zdQa8Yb2ip2nGOAUVJIvydA6CUk4CGdyoT3Cv18On8wNGiepGsSpN2zUDd4vOr69gVClcanAqxIw6RRcmHyBHu8_R7pcAi0v4LDgePSkl7JkaoFCd8oGf8KzDUKo48HCHj_olihf6SUEW6Oog')"></div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="text-[80px] font-extrabold text-primary/10 leading-none">01</span>
+<div>
+<h3 class="text-headline-sm mb-4">내시경 정밀 진단</h3>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                                무작정 뚫지 않습니다. 초정밀 배관 내시경을 투입하여 막힘의 위치, 성분, 배관 상태를 고객님과 함께 실시간으로 확인하며 최적의 해결 방식을 결정합니다.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Process Step 2 -->
+<div class="relative group">
+<div class="overflow-hidden rounded-2xl mb-8 aspect-video">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="A powerful high-pressure water jetting machine in operation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA3s_EapZHboCcKlVWVx_RHvxNeOq_zGj3fPBcqnek_-dN407UomrwirOLRzBwHsps-nQrqEtGA-oudee6dpGjWb1HyPywIn0lOh_8R21NhXV8qeRdH80QoFH22R2cDK_h-hpmklU7t-0HUz1-9QKHcMJkKmKdN5k0aQrnUbgZbvJsat0L86BztgUoQFtuvpuCArBHOMQ47neHXzd5lH1rtX7R8Xo58MGhFGeS9BEolrRC2dp4ZTEHHRRg2NHD6_X-1rwyPdhebzis')"></div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="text-[80px] font-extrabold text-primary/10 leading-none">02</span>
+<div>
+<h3 class="text-headline-sm mb-4">첨단 고압 세척 &amp; 제거</h3>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                                진단 결과에 따라 강력한 회전 노즐과 고압 수압을 사용하여 배관 내벽에 붙은 단단한 슬러지와 이물질을 완벽하게 파쇄하여 배출합니다.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-section-gap px-container-padding bg-surface-container-low">
+<div class="max-w-4xl mx-auto text-center mb-16 space-y-4">
+<h2 class="text-display-lg-mobile md:text-display-lg text-on-surface">투명한 정찰제 가격 안내</h2>
+<p class="text-body-lg text-on-surface-variant">추가 비용 걱정 없는 정직한 견적을 약속드립니다.</p>
+</div>
+<div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-[2rem] shadow-xl overflow-hidden border border-outline-variant">
+<div class="bg-primary-container p-8 text-center">
+<p class="text-primary-fixed font-label-md uppercase tracking-widest mb-2">One Care Standard Price</p>
+<h3 class="text-on-primary font-headline-sm">합리적인 비용으로 시작하세요</h3>
+</div>
+<div class="p-8 md:p-12 space-y-2">
+<!-- Pricing Item -->
+<div class="flex justify-between items-center py-6 border-b border-outline-variant group hover:px-4 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">wc</span>
+<span class="text-headline-sm">변기 막힘 단순 통수</span>
+</div>
+<span class="text-headline-sm text-primary font-extrabold">40,000원 ~</span>
+</div>
+<!-- Pricing Item -->
+<div class="flex justify-between items-center py-6 border-b border-outline-variant group hover:px-4 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">countertops</span>
+<span class="text-headline-sm">싱크대 배관 스케일링</span>
+</div>
+<span class="text-headline-sm text-primary font-extrabold">50,000원 ~</span>
+</div>
+<!-- Pricing Item -->
+<div class="flex justify-between items-center py-6 border-b border-outline-variant group hover:px-4 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">water_damage</span>
+<span class="text-headline-sm">하수구 배관 소통</span>
+</div>
+<span class="text-headline-sm text-primary font-extrabold">70,000원 ~</span>
+</div>
+<!-- Pricing Item -->
+<div class="flex justify-between items-center py-6 group hover:px-4 transition-all">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">radar</span>
+<span class="text-headline-sm">최첨단 누수 탐지</span>
+</div>
+<span class="text-headline-sm text-primary font-extrabold">200,000원 ~</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 text-center">
+<p class="text-on-surface-variant text-body-md">※ 위 금액은 기본 작업 기준이며, 현장 상황(배관 구조, 장비 사용 등)에 따라 변동될 수 있습니다.</p>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-section-gap px-container-padding bg-surface-container-lowest">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+<div class="space-y-10">
+<div>
+<h2 class="text-display-lg-mobile md:text-display-lg text-on-surface mb-6">상담이 필요하신가요?</h2>
+<p class="text-body-lg text-on-surface-variant max-w-md">
+                        간단한 질문부터 견적 문의까지 무엇이든 물어보세요. 원케어 전문 상담원이 상세히 답변해 드립니다.
+                    </p>
+</div>
+<div class="space-y-6">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">phone_in_talk</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">24시간 고객센터</p>
+<p class="text-headline-sm text-primary font-bold">010-1234-5678</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">본사 위치</p>
+<p class="text-body-lg text-on-surface">충청북도 제천시 명륜로 123, 1층 원케어배관</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">품질 보증</p>
+<p class="text-body-lg text-on-surface">작업 후 동일 증상 발생 시 100% 무상 AS 보장</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-10 rounded-[2rem] border border-outline-variant">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface ml-1">성함</label>
+<input class="w-full h-14 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="성함을 입력해주세요" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface ml-1">연락처</label>
+<input class="w-full h-14 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="010-0000-0000" type="tel"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface ml-1">문의 서비스</label>
+<select class="w-full h-14 px-5 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none">
+<option>서비스를 선택하세요</option>
+<option>싱크대 막힘</option>
+<option>변기 막힘</option>
+<option>하수구 고압세척</option>
+<option>기타 배관 수리</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface ml-1">문의 내용</label>
+<textarea class="w-full px-5 py-4 rounded-lg border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all outline-none resize-none" placeholder="증상을 자세히 남겨주시면 더 정확한 상담이 가능합니다." rows="4"></textarea>
+</div>
+<div class="flex items-center gap-2 py-2">
+<input class="rounded border-outline-variant text-primary focus:ring-primary" id="privacy" type="checkbox"/>
+<label class="text-body-md text-on-surface-variant underline cursor-pointer" for="privacy">개인정보 수집 및 이용에 동의합니다.</label>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container py-5 rounded-lg font-headline-sm hover:opacity-90 transition-colors shadow-lg active:scale-[0.98]" type="submit">
+                        온라인 상담 신청하기
+                    </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Predicted Component) -->
+<footer class="bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg px-gutter py-xl max-w-container-max mx-auto">
+<div class="space-y-4">
+<h3 class="text-headline-sm font-headline-sm font-bold">원케어배관</h3>
+<p class="font-body-md opacity-80">제천 최고의 하수구 막힘 해결 전문 기업</p>
+<p class="font-label-sm">© 2024 One Care Premier. All rights reserved.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md uppercase tracking-wider opacity-60">서비스 안내</h4>
+<nav class="flex flex-col gap-2">
+<a class="font-body-md hover:text-secondary-fixed transition-colors" href="#">회사 소개</a>
+<a class="font-body-md hover:text-secondary-fixed transition-colors" href="#">긴급 서비스</a>
+<a class="font-body-md hover:text-secondary-fixed transition-colors" href="#">자주 묻는 질문</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md uppercase tracking-wider opacity-60">고객 지원</h4>
+<nav class="flex flex-col gap-2">
+<a class="font-body-md hover:text-secondary-fixed transition-colors" href="#">이용약관</a>
+<a class="font-body-md hover:text-secondary-fixed transition-colors font-bold" href="#">개인정보처리방침</a>
+<a class="font-body-md hover:text-secondary-fixed transition-colors" href="#">문의하기</a>
+</nav>
+</div>
+</div>
+</footer>
+<!-- FAB for Consultation -->
+<div class="fixed bottom-8 right-8 z-50 flex flex-col gap-4">
+<button class="bg-primary text-on-primary w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group relative radar-effect">
+<span class="material-symbols-outlined text-3xl">call</span>
+<div class="absolute right-full mr-4 bg-primary text-white px-4 py-2 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            상담 전화하기
+        </div>
+</button>
+<button class="bg-[#2DB400] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group relative">
+<span class="material-symbols-outlined text-3xl">chat</span>
+<div class="absolute right-full mr-4 bg-[#2DB400] text-white px-4 py-2 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            네이버 톡톡
+        </div>
+</button>
+</div>
+<script>
+    // Simple Intersection Observer for fade-in animations
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+        section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+        observer.observe(section);
+    });
+</script>
+</body></html>
